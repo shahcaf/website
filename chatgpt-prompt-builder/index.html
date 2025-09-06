@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromptCraft - AI Prompt Builder</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PromptCraft</h1>
+            <p class="subtitle">Build better AI prompts in seconds</p>
+        </header>
+
+        <div class="main-content">
+            <div class="input-section">
+                <div class="input-header">
+                    <div class="form-group">
+                        <label for="prompt-input">Your Prompt: <span class="hint">Use {variable} for dynamic placeholders</span></label>
+                        <div class="char-count"><span id="char-count">0</span> characters</div>
+                    </div>
+                    <div class="actions">
+                        <button id="improve-prompt" class="btn icon-btn" title="Improve Prompt"><i class="fas fa-magic"></i></button>
+                        <button id="save-prompt" class="btn icon-btn" title="Save Prompt"><i class="fas fa-save"></i></button>
+                        <button id="clear-prompt" class="btn icon-btn" title="Clear"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+                
+                <div class="prompt-variables" id="prompt-variables">
+                    <!-- Variables will be added here dynamically -->
+                </div>
+                <textarea id="prompt-input" placeholder="Write your prompt here..."></textarea>
+                <div class="prompt-stats">
+                    <div class="word-count">
+                        <i class="fas fa-font"></i> 
+                        <span id="word-count">0</span> words
+                        <span class="divider">•</span>
+                        <i class="fas fa-ruler-horizontal"></i>
+                        <span id="char-count">0</span> chars
+                    </div>
+                    <div class="prompt-score">
+                        <div class="effectiveness">
+                            <span>Effectiveness:</span>
+                            <span id="effectiveness-text" class="effectiveness-text">-</span>
+                        </div>
+                        <div class="stars" title="Prompt Quality Score">
+                            <i class="far fa-star" data-rating="1"></i>
+                            <i class="far fa-star" data-rating="2"></i>
+                            <i class="far fa-star" data-rating="3"></i>
+                            <i class="far fa-star" data-rating="4"></i>
+                            <i class="far fa-star" data-rating="5"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <div class="form-group">
+                        <label for="tone"><i class="fas fa-volume-up"></i> Tone:</label>
+                        <select id="tone">
+                            <option value="professional">Professional</option>
+                            <option value="casual">Casual</option>
+                            <option value="friendly">Friendly</option>
+                            <option value="formal">Formal</option>
+                            <option value="persuasive">Persuasive</option>
+                            <option value="inspiring">Inspiring</option>
+                            <option value="authoritative">Authoritative</option>
+                            <option value="empathetic">Empathetic</option>
+                            <option value="humorous">Humorous</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="style"><i class="fas fa-paint-brush"></i> Style:</label>
+                        <select id="style">
+                            <option value="concise">Concise</option>
+                            <option value="detailed">Detailed</option>
+                            <option value="stepbystep">Step-by-step</option>
+                            <option value="analytical">Analytical</option>
+                            <option value="creative">Creative</option>
+                            <option value="persuasive">Persuasive</option>
+                            <option value="storytelling">Storytelling</option>
+                            <option value="technical">Technical</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="length"><i class="fas fa-ruler-horizontal"></i> Length:</label>
+                        <select id="length">
+                            <option value="short">Short (1-2 paragraphs)</option>
+                            <option value="medium" selected>Medium (3-5 paragraphs)</option>
+                            <option value="long">Long (6+ paragraphs)</option>
+                            <option value="bulletpoints">Bullet Points</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="format"><i class="fas fa-file-alt"></i> Format:</label>
+                        <select id="format">
+                            <option value="paragraph">Paragraph</option>
+                            <option value="steps">Numbered Steps</option>
+                            <option value="bullets">Bullet Points</option>
+                            <option value="table">Table</option>
+                            <option value="code">Code</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="enhance-btn" class="btn primary">
+                        <i class="fas fa-magic"></i> Enhance Prompt
+                    </button>
+                    <button id="export-btn" class="btn secondary">
+                        <i class="fas fa-file-export"></i> Export
+                    </button>
+                </div>
+            </div>
+
+
+            <div class="preview-section">
+                <div class="preview-header">
+                    <h3><i class="fas fa-eye"></i> Preview</h3>
+                    <div class="preview-actions">
+                        <button id="copy-btn" class="btn icon-btn" title="Copy to Clipboard">
+                            <i class="far fa-copy"></i>
+                        </button>
+                        <button id="download-btn" class="btn icon-btn" title="Download as File">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="preview" class="preview-box">
+                    <p class="placeholder">Your enhanced prompt will appear here...</p>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="history-container">
+            <div class="history-panel" id="history-panel">
+                <!-- History items will be dynamically inserted here -->
+        <div class="templates">
+            <div class="templates-header">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="templates">Templates</button>
+                    <button class="tab-btn" data-tab="library">Prompt Library</button>
+                    <button class="tab-btn" data-tab="saved">Saved Prompts</button>
+                </div>
+                <button id="toggle-history" class="btn text-btn">
+                    <i class="fas fa-history"></i> History
+                </button>
+            </div>
+            
+            <!-- Templates Tab -->
+            <div class="tab-content active" id="templates-tab">
+                <div class="template-categories">
+                    <button class="category-btn active" data-category="all"><i class="fas fa-th-large"></i> All</button>
+                    <button class="category-btn" data-category="writing"><i class="fas fa-pen-fancy"></i> Writing</button>
+                    <button class="category-btn" data-category="business"><i class="fas fa-briefcase"></i> Business</button>
+                    <button class="category-btn" data-category="marketing"><i class="fas fa-bullhorn"></i> Marketing</button>
+                    <button class="category-btn" data-category="code"><i class="fas fa-code"></i> Code</button>
+                    <button class="category-btn" data-category="creative"><i class="fas fa-palette"></i> Creative</button>
+                    <button class="category-btn" data-category="education"><i class="fas fa-graduation-cap"></i> Education</button>
+                </div>
+                <div class="template-buttons">
+                    <!-- Writing Templates -->
+                    <button class="template-btn" data-template="blog" data-category="writing">
+                        <i class="fas fa-blog"></i> Blog Post
+                    </button>
+                    <button class="template-btn" data-template="summary" data-category="writing">
+                        <i class="fas fa-file-contract"></i> Text Summary
+                    </button>
+                    <button class="template-btn" data-template="story" data-category="creative">
+                        <i class="fas fa-book"></i> Short Story
+                    </button>
+                    
+                    <!-- Business Templates -->
+                    <button class="template-btn" data-template="email" data-category="business">
+                        <i class="fas fa-envelope"></i> Professional Email
+                    </button>
+                    <button class="template-btn" data-template="resume" data-category="business">
+                        <i class="fas fa-file-alt"></i> Resume Bullets
+                    </button>
+                    <button class="template-btn" data-template="interview" data-category="business">
+                        <i class="fas fa-comments"></i> Interview Questions
+                    </button>
+                    
+                    <!-- Marketing Templates -->
+                    <button class="template-btn" data-template="social" data-category="marketing">
+                        <i class="fas fa-hashtag"></i> Social Media
+                    </button>
+                    <button class="template-btn" data-template="seo" data-category="marketing">
+                        <i class="fas fa-search"></i> SEO Meta Description
+                    </button>
+                    
+                    <!-- Code Templates -->
+                    <button class="template-btn" data-template="code" data-category="code">
+                        <i class="fas fa-code"></i> Code Help
+                    </button>
+                    
+                    <!-- Education Templates -->
+                    <button class="template-btn" data-template="tutorial" data-category="education">
+                        <i class="fas fa-graduation-cap"></i> Step-by-Step Tutorial
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Prompt Library Tab -->
+            <div class="tab-content" id="library-tab">
+                <div class="search-box">
+                    <input type="text" id="prompt-search" placeholder="Search prompts...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="prompt-library">
+                    <!-- Prompt library items will be loaded here -->
+                    <div class="empty-state">
+                        <i class="fas fa-search"></i>
+                        <p>Search for prompts or browse by category</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Saved Prompts Tab -->
+            <div class="tab-content" id="saved-tab">
+                <div class="saved-prompts">
+                    <!-- Saved prompts will be loaded here -->
+                    <div class="empty-state">
+                        <i class="fas fa-bookmark"></i>
+                        <p>Your saved prompts will appear here</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="history-panel" class="history-panel">
+                <div class="history-header">
+                    <h4>Recent Prompts</h4>
+                    <button id="clear-history" class="btn text-btn small">Clear All</button>
+                </div>
+                <div id="history-list" class="history-list">
+                    <!-- History items will be added here by JavaScript -->
+                    <div class="empty-state">
+                        <i class="far fa-clock"></i>
+                        <p>Your prompt history will appear here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="theme-toggle">
+            <button id="theme-toggle" class="btn icon-btn" title="Toggle Dark Mode">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+        
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <!-- Load highlight.js styles first -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/github.min.css">
+    
+    <!-- Load scripts at the end of body for better performance -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+    
+    <!-- Initialize the application -->
+    <script>
+        // Initialize the history panel reference
+        document.addEventListener('DOMContentLoaded', () => {
+            window.historyPanel = document.getElementById('history-panel');
+            
+            // Initialize highlight.js after content is loaded
+            document.querySelectorAll('pre code').forEach((block) => {
+                hljs.highlightElement(block);
+            });
+        });
+    </script>
+    
+    <!-- Load our application script last -->
+    <script src="js/app.js"></script>
+</body>
+</html>

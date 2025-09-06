@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 CodeMastery Launcher</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #6b7280;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --bg: #f9fafb;
+            --card: #ffffff;
+            --text: #111827;
+            --text-secondary: #4b5563;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: var(--card);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        .content {
+            padding: 2.5rem 2rem;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .card {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            color: var(--text);
+            font-size: 1.25rem;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            background: #f3f4f6;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 0.75rem;
+        }
+
+        .status-indicator.active {
+            background: var(--success);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        }
+
+        .status-indicator.inactive {
+            background: var(--secondary);
+            opacity: 0.5;
+        }
+
+        .status-text {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .status-action {
+            color: var(--primary);
+            font-weight: 500;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .status-action:hover {
+            text-decoration: underline;
+        }
+
+        .terminal {
+            background: #1e293b;
+            color: #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+        }
+
+        .terminal-command {
+            color: #7dd3fc;
+        }
+
+        .terminal-comment {
+            color: #64748b;
+            font-style: italic;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 640px) {
+            .buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .header {
+                padding: 2rem 1.5rem;
+            }
+            
+            .content {
+                padding: 1.5rem 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🚀</div>
+            <h1>CodeMastery Launcher</h1>
+            <p class="subtitle">Your gateway to interactive coding education</p>
+        </div>
+
+        <div class="content">
+            <div class="buttons">
+                <a href="http://localhost:3000" class="btn btn-primary" target="_blank" id="frontendBtn">
+                    <span>Open Frontend</span>
+                    <span style="opacity: 0.8; font-size: 0.9em;">(Port 3000)</span>
+                </a>
+                <a href="http://localhost:5000" class="btn btn-secondary" target="_blank" id="backendBtn">
+                    <span>API Documentation</span>
+                    <span style="opacity: 0.8; font-size: 0.9em;">(Port 5000)</span>
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>Application Status</h3>
+                
+                <div class="status">
+                    <div class="status-indicator inactive" id="backendStatus"></div>
+                    <div class="status-text">Backend Server</div>
+                    <a href="#" class="status-action" id="toggleBackend">Start</a>
+                </div>
+                
+                <div class="status">
+                    <div class="status-indicator inactive" id="frontendStatus"></div>
+                    <div class="status-text">Frontend Development Server</div>
+                    <a href="#" class="status-action" id="toggleFrontend">Start</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Quick Start</h3>
+                <div class="terminal">
+                    <div class="terminal-comment"># Navigate to the project directory</div>
+                    <div class="terminal-command">$ cd code-mastery</div>
+                    <br>
+                    <div class="terminal-comment"># Install dependencies (first time only)</div>
+                    <div class="terminal-command">$ npm run install-all</div>
+                    <br>
+                    <div class="terminal-comment"># Start both frontend and backend</div>
+                    <div class="terminal-command">$ npm run dev</div>
+                </div>
+                <p>Or start them separately:</p>
+                <div class="terminal">
+                    <div class="terminal-comment"># Terminal 1 - Start backend</div>
+                    <div class="terminal-command">$ cd server && npm run dev</div>
+                    <br>
+                    <div class="terminal-comment"># Terminal 2 - Start frontend</div>
+                    <div class="terminal-command">$ cd client && npm start</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>CodeMastery &copy; 2023 | Open Source Learning Platform</p>
+        </div>
+    </div>
+
+    <script>
+        // Simple status check
+        async function checkStatus(url, elementId, toggleId) {
+            try {
+                const response = await fetch(url, { method: 'HEAD' });
+                const statusElement = document.getElementById(elementId);
+                const toggleElement = document.getElementById(toggleId);
+                
+                if (response.ok) {
+                    statusElement.classList.remove('inactive');
+                    statusElement.classList.add('active');
+                    toggleElement.textContent = 'Running';
+                    toggleElement.style.color = '#10b981';
+                    return true;
+                }
+            } catch (error) {
+                // Service is not running
+                const statusElement = document.getElementById(elementId);
+                const toggleElement = document.getElementById(toggleId);
+                statusElement.classList.remove('active');
+                statusElement.classList.add('inactive');
+                toggleElement.textContent = 'Start';
+                toggleElement.style.color = '';
+                return false;
+            }
+        }
+
+        // Check status on load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initial status check
+            checkStatus('http://localhost:5000/api/health', 'backendStatus', 'toggleBackend');
+            checkStatus('http://localhost:3000', 'frontendStatus', 'toggleFrontend');
+
+            // Check status every 5 seconds
+            setInterval(() => {
+                checkStatus('http://localhost:5000/api/health', 'backendStatus', 'toggleBackend');
+                checkStatus('http://localhost:3000', 'frontendStatus', 'toggleFrontend');
+            }, 5000);
+
+            // Toggle buttons
+            document.getElementById('toggleBackend').addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('Starting backend server...');
+                // In a real app, you would start the server process here
+            });
+
+            document.getElementById('toggleFrontend').addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('Starting frontend development server...');
+                // In a real app, you would start the frontend process here
+            });
+
+            // Disable buttons if services are not running
+            document.getElementById('frontendBtn').addEventListener('click', (e) => {
+                if (!document.getElementById('frontendStatus').classList.contains('active')) {
+                    e.preventDefault();
+                    alert('Frontend server is not running. Please start it first.');
+                }
+            });
+
+            document.getElementById('backendBtn').addEventListener('click', (e) => {
+                if (!document.getElementById('backendStatus').classList.contains('active')) {
+                    e.preventDefault();
+                    alert('Backend server is not running. Please start it first.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windsurf AI Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Windsurf AI Assistant 🌊</h1>
+            <p>Your AI-powered windsurfing companion</p>
+        </header>
+
+        <main>
+            <div class="query-section">
+                <input type="text" id="location" placeholder="Enter your location (optional)" class="location-input">
+                <textarea id="query" placeholder="Ask me anything about windsurfing!" class="query-input"></textarea>
+                <button id="submit" class="submit-button">Ask Windsurf AI</button>
+            </div>
+
+            <div class="response-section" id="response">
+                <!-- Response will be inserted here -->
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by OpenAI and OpenWeatherMap</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

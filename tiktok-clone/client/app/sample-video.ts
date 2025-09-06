@@ -1,0 +1,36 @@
+// Sample video data for testing
+export const sampleVideos = [
+  {
+    id: '1',
+    username: '@traveler123',
+    caption: 'Beautiful sunset at the beach! 🌅 #travel #sunset #beach',
+    likes: '1.2K',
+    comments: '245',
+    shares: '56',
+    song: 'Chill Vibes - Beach Waves',
+    videoUrl: 'https://example.com/sample1.mp4',
+    userImage: 'https://randomuser.me/api/portraits/men/1.jpg',
+  },
+  {
+    id: '2',
+    username: '@foodlover',
+    caption: 'Homemade pasta for dinner! 🍝 #foodie #cooking #pasta',
+    likes: '2.5K',
+    comments: '189',
+    shares: '42',
+    song: 'Italian Cooking Music',
+    videoUrl: 'https://example.com/sample2.mp4',
+    userImage: 'https://randomuser.me/api/portraits/women/2.jpg',
+  },
+  {
+    id: '3',
+    username: '@fitnessguru',
+    caption: 'Morning workout routine! 💪 #fitness #workout #gym',
+    likes: '3.7K',
+    comments: '312',
+    shares: '98',
+    song: 'Workout Mix 2023',
+    videoUrl: 'https://example.com/sample3.mp4',
+    userImage: 'https://randomuser.me/api/portraits/men/3.jpg',
+  },
+];

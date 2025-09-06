@@ -1,0 +1,8 @@
+{
+  "name": "iss-website",
+  "framework": "static",
+  "build": {
+    "base": "/",
+    "publish": "/"
+  }
+}

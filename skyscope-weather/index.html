@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="SkyScope - Modern weather forecast application" />
+  <title>SkyScope - Weather Forecast</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/weather-icons/2.0.10/css/weather-icons.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌤️</text></svg>">
+  <meta name="theme-color" content="#2563eb">
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="header-content">
+        <div class="logo">
+          <h1>SkyScope</h1>
+          <p class="tagline">Your personal weather assistant</p>
+        </div>
+        <div class="search-container">
+          <div class="search-box">
+            <input type="text" id="cityInput" placeholder="Search for a city..." aria-label="City name">
+            <button id="searchBtn" aria-label="Search">
+              <i class="fas fa-search"></i>
+            </button>
+          </div>
+          <div class="theme-switch">
+            <span class="theme-icon"><i class="fas fa-sun"></i></span>
+            <label class="switch">
+              <input type="checkbox" id="themeToggle" aria-label="Toggle dark mode">
+              <span class="slider round"></span>
+            </label>
+            <span class="theme-icon"><i class="fas fa-moon"></i></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content-wrapper">
+      <main class="main-content">
+        <!-- Loading State -->
+        <div id="loading" class="loading-container hidden">
+          <div class="loading"></div>
+          <p>Loading weather data...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="errorContainer" class="error-container hidden">
+          <div class="alert alert-error">
+            <i class="fas fa-exclamation-circle"></i>
+            <div>
+              <h4>Error Loading Data</h4>
+              <p id="errorMessage">Unable to load weather data. Please try again later.</p>
+            </div>
+          </div>
+          <button id="retryBtn" class="btn btn-outline">
+            <i class="fas fa-sync-alt"></i> Retry
+          </button>
+        </div>
+
+        <!-- Main Weather Content -->
+        <div class="weather-content">
+          <!-- Current Weather -->
+          <div id="weatherContainer" class="weather-box hidden">
+            <!-- Current weather content will be inserted here -->
+          </div>
+
+          <!-- Hourly Forecast -->
+          <div id="hourlyForecast" class="hourly-forecast hidden">
+            <div class="section-header">
+              <h3>Hourly Forecast</h3>
+              <span class="time-format-toggle">24h</span>
+            </div>
+            <div class="hourly-scroll-container">
+              <div class="hourly-container" id="hourlyContainer">
+                <!-- Hourly forecast items will be inserted here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Daily Forecast -->
+          <div id="dailyForecast" class="daily-forecast hidden">
+            <h3>Daily Forecast</h3>
+            <div class="daily-container" id="dailyContainer">
+              <!-- Daily forecast items will be inserted here -->
+            </div>
+          </div>
+
+
+          <!-- Additional Weather Details -->
+          <div id="weatherDetails" class="weather-details hidden">
+            <h3>Details</h3>
+            <div class="details-grid">
+              <!-- Weather details will be inserted here -->
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Right Sidebar -->
+        <aside class="weather-sidebar hidden" id="weatherSidebar">
+          <!-- Air Quality -->
+          <div class="sidebar-widget air-quality">
+            <h4>Air Quality</h4>
+            <div class="air-quality-content" id="airQuality">
+              <!-- Air quality data will be inserted here -->
+            </div>
+          </div>
+
+          <!-- Health & Activities -->
+          <div class="sidebar-widget health-activities">
+            <h4>Health & Activities</h4>
+            <div class="health-content" id="healthActivities">
+              <!-- Health and activities data will be inserted here -->
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="location-info">
+          <div class="current-location">
+            <i class="fas fa-map-marker-alt"></i>
+            <span id="currentLocation">Detecting your location...</span>
+          </div>
+          <button id="changeLocation" class="btn btn-outline">
+            <i class="fas fa-sync-alt"></i> Change Location
+          </button>
+        </div>
+        <p class="copyright">&copy; <span id="currentYear"></span> SkyScope Weather. All rights reserved.</p>
+        <div class="privacy-info">
+          <a href="#" id="privacyLink">Privacy Policy</a>
+          <p class="privacy-note" style="display: none;">
+            SkyScope uses your location to provide accurate weather information. 
+            We don't store your location data permanently. For more details, 
+            <a href="#" id="showPrivacyPolicy">view our full privacy policy</a>.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- About Modal -->
+  <div id="aboutModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>About SkyScope</h3>
+        <button class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>SkyScope provides accurate weather forecasts and current conditions for any location worldwide. Our mission is to deliver reliable weather information with a beautiful, easy-to-use interface.</p>
+        <p>Version: 1.0.0</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

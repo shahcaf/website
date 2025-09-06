@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="50" viewBox="0 0 200 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="200" height="50" rx="5" fill="#0a0a0a"/>
+  <path d="M20 15V35H25V15H20Z" fill="#d4af37"/>
+  <path d="M35 15V35H40V25H45V20H40V15H35Z" fill="#d4af37"/>
+  <path d="M60 15V35H65V15H60Z" fill="#d4af37"/>
+  <path d="M80 15V35H85V25H105V20H85V15H80Z" fill="#d4af37"/>
+  <path d="M120 15V35H135C138.314 35 141 32.3137 141 29V21C141 17.6863 138.314 15 135 15H120ZM125 30V20H135C136.105 20 137 20.8954 137 22V28C137 29.1046 136.105 30 135 30H125Z" fill="#d4af37"/>
+  <path d="M160 15V35H165V25H185V20H165V15H160Z" fill="#d4af37"/>
+</svg>

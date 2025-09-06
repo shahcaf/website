@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: Introduction to Python</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../assets/prism.css">
+    <style>
+        .content-section {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .interactive-demo {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+        }
+
+        .code-editor {
+            width: 100%;
+            height: 150px;
+            font-family: monospace;
+            padding: 1rem;
+            margin: 1rem 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .run-button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .output {
+            background: #2d2d2d;
+            color: #fff;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+            min-height: 50px;
+        }
+
+        .exercise {
+            border-left: 4px solid var(--primary-color);
+            padding-left: 1rem;
+            margin: 2rem 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #eee;
+            border-radius: 10px;
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+
+        .progress {
+            width: 0%;
+            height: 100%;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .next-section {
+            display: none;
+            text-align: center;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Python Learning Path</div>
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="#exercises">Exercises</a>
+                <a href="#quiz">Quiz</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="content-section">
+            <h1>Module 1: Introduction to Python</h1>
+            <div class="progress-bar">
+                <div class="progress" id="moduleProgress"></div>
+            </div>
+
+            <section id="what-is-python">
+                <h2>What is Python?</h2>
+                <p>Python is a high-level, interpreted programming language known for its simplicity and readability. It was created by Guido van Rossum and released in 1991.</p>
+                
+                <h3>Key Features:</h3>
+                <ul>
+                    <li>Easy to learn and read</li>
+                    <li>Large standard library</li>
+                    <li>Extensive third-party packages</li>
+                    <li>Cross-platform compatibility</li>
+                    <li>Great for beginners and professionals alike</li>
+                </ul>
+            </section>
+
+            <section id="first-program">
+                <h2>Your First Python Program</h2>
+                <p>Let's write the traditional "Hello, World!" program to get started:</p>
+                
+                <div class="interactive-demo">
+                    <textarea class="code-editor" id="helloWorldEditor">print("Hello, World!")</textarea>
+                    <button class="run-button" onclick="runCode('helloWorldEditor', 'helloWorldOutput')">Run Code</button>
+                    <div class="output" id="helloWorldOutput"></div>
+                </div>
+
+                <p>Try modifying the message to print your name!</p>
+            </section>
+
+            <section id="variables">
+                <h2>Variables and Data Types</h2>
+                <p>Variables are containers for storing data values. Python has several basic data types:</p>
+                
+                <div class="interactive-demo">
+                    <textarea class="code-editor" id="variablesEditor"># Try these examples:
+name = "Alice"
+age = 25
+height = 1.75
+is_student = True
+
+print(f"Name: {name}")
+print(f"Age: {age}")
+print(f"Height: {height}")
+print(f"Student: {is_student}")</textarea>
+                    <button class="run-button" onclick="runCode('variablesEditor', 'variablesOutput')">Run Code</button>
+                    <div class="output" id="variablesOutput"></div>
+                </div>
+            </section>
+
+            <section id="exercises" class="exercise">
+                <h2>Practice Exercises</h2>
+                <p>Complete these exercises to test your understanding:</p>
+                
+                <div class="interactive-demo">
+                    <p><strong>Exercise 1:</strong> Create variables for your name, age, and favorite color, then print them in a sentence.</p>
+                    <textarea class="code-editor" id="exercise1Editor"># Write your code here
+name = 
+age = 
+favorite_color = 
+
+# Print them in a sentence</textarea>
+                    <button class="run-button" onclick="runCode('exercise1Editor', 'exercise1Output')">Run Code</button>
+                    <div class="output" id="exercise1Output"></div>
+                </div>
+            </section>
+
+            <div class="next-section" id="nextSection">
+                <p>Great job! You've completed this section.</p>
+                <button class="cta-button" onclick="location.href='module2.html'">Next Module: Operators & Expressions</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="../assets/prism.js"></script>
+    <script>
+        // Execute Python code using the backend
+        async function runCode(editorId, outputId) {
+            const code = document.getElementById(editorId).value;
+            const output = document.getElementById(outputId);
+            
+            try {
+                const response = await fetch('/api/run_code', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ code })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    output.textContent = result.output || 'Code executed successfully!';
+                    updateProgress();
+                } else {
+                    output.textContent = 'Error: ' + result.error;
+                }
+            } catch (error) {
+                output.textContent = 'Error: ' + error.message;
+            }
+        }
+
+        // Track progress
+        let progress = 0;
+        function updateProgress() {
+            progress += 10;
+            if (progress > 100) progress = 100;
+            document.getElementById('moduleProgress').style.width = progress + '%';
+            
+            if (progress >= 100) {
+                document.getElementById('nextSection').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

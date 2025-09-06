@@ -1,0 +1,356 @@
+:root {
+    --primary: #0a192f;     /* Dark Navy */
+    --secondary: #112240;   /* Slightly lighter navy */
+    --accent: #64ffda;      /* Teal accent */
+    --text: #ccd6f6;        /* Light blue-gray */
+    --text-secondary: #8892b0; /* Lighter blue-gray */
+    --dark: #020c1b;        /* Dark background */
+    --dark-navy: #020c1b;   /* Dark navy */
+    --navy: #0a192f;        /* Navy */
+    --light-navy: #112240;  /* Light navy */
+    --lightest-navy: #233554; /* Lightest navy */
+    --slate: #8892b0;       /* Slate */
+    --light-slate: #a8b2d1; /* Light slate */
+    --lightest-slate: #ccd6f6; /* Lightest slate */
+    --white: #e6f1ff;       /* White */
+    --green: #64ffda;       /* Green */
+    --green-tint: rgba(100, 255, 218, 0.1); /* Green tint */
+    --transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+    --nav-height: 100px;
+    --nav-scroll-height: 70px;
+    --tab-height: 42px;
+    --tab-width: 120px;
+    --easing: cubic-bezier(0.645, 0.045, 0.355, 1);
+    --hamburger-width: 30px;
+    --ham-before: top 0.1s ease-in 0.25s, opacity 0.1s ease-in;
+    --ham-before-active: top 0.1s ease-out, opacity 0.1s ease-out 0.12s;
+    --ham-after: bottom 0.1s ease-in 0.25s, transform 0.22s cubic-bezier(0.55, 0.055, 0.675, 0.19);
+    --ham-after-active: bottom 0.1s ease-out, transform 0.22s cubic-bezier(0.215, 0.61, 0.355, 1) 0.12s;
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Calibre', 'San Francisco', 'SF Pro Text', -apple-system, system-ui, sans-serif;
+    line-height: 1.5;
+    color: var(--slate);
+    background-color: var(--navy);
+    counter-reset: section;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.section {
+    padding: 6rem 0;
+}
+
+/* Navigation */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 1.2rem 0;
+    background: rgba(10, 26, 50, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(192, 160, 98, 0.2);
+    transition: all 0.4s ease;
+    box-shadow: 0 2px 30px rgba(0, 0, 0, 0.3);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .cta-buttons {
+    display: flex;
+    margin-top: 20px;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.navbar .about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+    margin-top: 4rem;
+}
+
+.about-card {
+    background: rgba(10, 26, 50, 0.6);
+    border: 1px solid rgba(192, 160, 98, 0.1);
+    border-radius: 10px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.about-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    border-color: var(--accent);
+}
+
+.about-card .icon {
+    font-size: 2.5rem;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    width: 80px;
+    height: 80px;
+    line-height: 80px;
+    background: rgba(192, 160, 98, 0.1);
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    transition: all 0.4s ease;
+}
+
+.about-card:hover .icon {
+    background: var(--accent);
+    color: var(--primary);
+    transform: rotateY(180deg);
+}
+
+.about-card h3 {
+    color: var(--text);
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+}
+
+.about-card h3::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 2px;
+    background: var(--accent);
+    transition: all 0.4s ease;
+}
+
+.about-card:hover h3::after {
+    width: 80px;
+}
+
+.about-card p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.about-card .motto {
+    max-width: 600px;
+    margin: 20px 0 50px;
+    color: var(--slate);
+    font-size: 18px;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--text);
+}
+
+.tagline {
+    color: var(--green);
+    font-family: var(--font-mono);
+    font-size: clamp(var(--fz-sm), 5vw, var(--fz-md));
+    font-weight: 400;
+    margin: 0 0 20px 4px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, var(--gold-light), var(--accent));
+    color: var(--primary);
+    border-radius: 6px;
+    margin-right: 1rem;
+    font-weight: 900;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 15px rgba(192, 160, 98, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+/* Hero Section */
+.badge-large.btn {
+    color: var(--green);
+    background-color: transparent;
+    border: 1px solid var(--green);
+    border-radius: 4px;
+    padding: 1rem 1.5rem;
+    font-size: 13px;
+    font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 0;
+}
+
+.badge-large {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold-light), var(--accent));
+    color: var(--primary);
+    padding: 0.5rem 1.5rem;
+    border-radius: 30px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    margin: 1.5rem 0;
+    box-shadow: 0 4px 20px rgba(192, 160, 98, 0.3);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.badge-large::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transform: translateX(-100%);
+    transition: 0.5s;
+    z-index: -1;
+}
+
+.badge-large:hover::before {
+    transform: translateX(100%);
+}
+
+.hero {
+    padding: 0px;
+    margin: 0px auto;
+    max-width: 1000px;
+    min-height: 100vh;
+    padding: 0 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+    margin: 0 auto;
+    padding-top: 100px;
+}
+
+@media (max-width: 1080px) {
+    .hero {
+        padding: 0 100px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 0 50px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding: 0 25px;
+    }
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(10, 25, 47, 0.9) 0%, rgba(23, 42, 69, 0.8) 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.hero-content h1 {
+    color: var(--green);
+    font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace;
+    font-size: clamp(16px, 4vw, 18px);
+    font-weight: 400;
+    margin: 0 0 20px 4px;
+}
+
+.big-heading {
+    margin: 0;
+    font-size: clamp(40px, 8vw, 70px);
+    font-weight: 600;
+    color: var(--lightest-slate);
+    line-height: 1.1;
+    margin: 0 0 20px 0;
+}
+
+.hero h3 {
+    font-size: clamp(40px, 8vw, 80px);
+    margin: 0;
+    color: var(--slate);
+    line-height: 0.9;
+    margin-top: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .nav-links {
+        display: none;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+}

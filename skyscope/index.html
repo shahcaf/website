@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyScope - Weather at Your Fingertips</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SkyScope</h1>
+            <p class="subtitle">Weather at Your Fingertips</p>
+        </header>
+
+        <main>
+            <div class="search-container">
+                <input type="text" id="location-input" placeholder="Enter city name..." autocomplete="off">
+                <div class="search-buttons">
+                    <button id="search-btn" title="Search">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                    <button id="location-btn" title="Use my location">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="weather-card" id="weather-card">
+                <div class="weather-loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Loading weather data...</p>
+                </div>
+                <div class="weather-error" id="error" style="display: none;">
+                    <p>Location not found. Please try another city.</p>
+                </div>
+                <div class="weather-content" id="weather-content" style="display: none;">
+                    <div class="location">
+                        <h2 id="city">--</h2>
+                        <p id="country">--</p>
+                    </div>
+                    <div class="weather-main">
+                        <div class="weather-icon">
+                            <img id="weather-icon" src="" alt="Weather icon">
+                        </div>
+                        <div class="temperature">
+                            <span id="temp">--</span><span class="unit">°C</span>
+                        </div>
+                        <p class="condition" id="condition">--</p>
+                    </div>
+                    <div class="weather-details">
+                        <div class="detail">
+                            <span class="detail-icon">💧</span>
+                            <div class="detail-info">
+                                <span class="detail-label">Humidity</span>
+                                <span class="detail-value" id="humidity">--%</span>
+                            </div>
+                        </div>
+                        <div class="detail">
+                            <span class="detail-icon">💨</span>
+                            <div class="detail-info">
+                                <span class="detail-label">Wind</span>
+                                <span class="detail-value" id="wind">-- km/h</span>
+                            </div>
+                        </div>
+                        <div class="detail">
+                            <span class="detail-icon">🌡️</span>
+                            <div class="detail-info">
+                                <span class="detail-label">Feels Like</span>
+                                <span class="detail-value" id="feels-like">--°C</span>
+                            </div>
+                        </div>
+                        <div class="detail">
+                            <span class="detail-icon">👁️</span>
+                            <div class="detail-info">
+                                <span class="detail-label">Visibility</span>
+                                <span class="detail-value" id="visibility">-- km</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="last-updated">
+                        <span id="last-updated"></span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <!-- Footer content removed -->
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

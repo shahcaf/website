@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional portfolio showcasing my work and skills as a web developer">
+    <meta name="keywords" content="portfolio, web developer, frontend, backend, fullstack">
+    <meta name="author" content="Your Name">
+    <title>Your Name - Web Developer Portfolio</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.ico">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/portfolio.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&family=Roboto+Mono&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+<body class="portfolio-theme">
+    <!-- Header & Navigation -->
+    <header class="portfolio-header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="logo">
+                    <a href="index.html" class="logo-link">
+                        <span class="logo-text">Portfolio</span>
+                        <span class="logo-tagline">Web Developer</span>
+                    </a>
+                </div>
+                
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="#home" class="nav-link active">
+                                <span>Home</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#about" class="nav-link">
+                                <span>About</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#skills" class="nav-link">
+                                <span>Skills</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#projects" class="nav-link">
+                                <span>Projects</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#contact" class="nav-link">
+                                <span>Contact</span>
+                            </a>
+                        </li>
+                                <span>Contact</span>
+                            </a>
+                        </li>
+                    </ul>
+                    
+                    <div class="header-cta">
+                        <a href="tel:+972504832048" class="phone-link">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+972 50-483-2048</span>
+                        </a>
+                        <a href="contact.html" class="btn btn-sm" data-i18n="schedule">Schedule a Call</a>
+                    </div>
+                    
+                    <div class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="container">
+                <div class="hero-content" data-aos="fade-up">
+                    <h1 class="hero-title">Hi, I'm <span class="highlight">Your Name</span></h1>
+                    <h2 class="hero-subtitle">Web Developer & UI/UX Designer</h2>
+                    <p class="hero-description">
+                        I create beautiful, functional, and user-centered digital experiences.
+                        Currently focused on building accessible, human-centered products.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#projects" class="btn btn-primary">View My Work</a>
+                        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">About Me</h2>
+                <div class="about-content" data-aos="fade-up" data-aos-delay="100">
+                    <div class="about-text">
+                        <p>Hello! I'm a passionate web developer with a keen eye for design and a love for creating seamless user experiences. With a background in both design and development, I bring a unique perspective to every project.</p>
+                        <p>My journey in tech started when I built my first website at the age of 15, and I've been hooked ever since. I specialize in building responsive, accessible, and performant websites and applications.</p>
+                        <div class="about-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Name:</span>
+                                <span>Your Name</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Email:</span>
+                                <a href="mailto:your.email@example.com">your.email@example.com</a>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Location:</span>
+                                <span>City, Country</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Skills Section -->
+        <section id="skills" class="section bg-light">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">My Skills</h2>
+                <div class="skills-container">
+                    <div class="skill-category" data-aos="fade-up">
+                        <h3>Frontend</h3>
+                        <ul class="skill-list">
+                            <li>HTML5 & CSS3</li>
+                            <li>JavaScript (ES6+)</li>
+                            <li>React.js</li>
+                            <li>Vue.js</li>
+                            <li>Responsive Design</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category" data-aos="fade-up" data-aos-delay="100">
+                        <h3>Backend</h3>
+                        <ul class="skill-list">
+                            <li>Node.js</li>
+                            <li>Express</li>
+                            <li>Python</li>
+                            <li>RESTful APIs</li>
+                            <li>Database Design</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category" data-aos="fade-up" data-aos-delay="200">
+                        <h3>Tools & More</h3>
+                        <ul class="skill-list">
+                            <li>Git & GitHub</li>
+                            <li>UI/UX Design</li>
+                            <li>Web Accessibility</li>
+                            <li>Performance Optimization</li>
+                            <li>Agile Methodologies</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Projects Section -->
+        <section id="projects" class="section">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">Featured Projects</h2>
+                <div class="projects-grid">
+                    <!-- Project 1 -->
+                    <div class="project-card" data-aos="fade-up">
+                        <div class="project-content">
+                            <h3 class="project-title">Project Title 1</h3>
+                            <div class="project-description">
+                                <p>A brief description of the project and the problems it solves. Highlight key features and technologies used.</p>
+                                <ul class="project-tech">
+                                    <li>React</li>
+                                    <li>Node.js</li>
+                                    <li>MongoDB</li>
+                                </ul>
+                            </div>
+                            <div class="project-links">
+                                <a href="#" class="btn btn-small">View Project</a>
+                                <a href="#" class="btn btn-small btn-outline">Source Code</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 2 -->
+                    <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="project-content">
+                            <h3 class="project-title">Project Title 2</h3>
+                            <div class="project-description">
+                                <p>Another project description highlighting the challenges faced and how they were overcome.</p>
+                                <ul class="project-tech">
+                                    <li>Vue.js</li>
+                                    <li>Firebase</li>
+                                    <li>SCSS</li>
+                                </ul>
+                            </div>
+                            <div class="project-links">
+                                <a href="#" class="btn btn-small">View Project</a>
+                                <a href="#" class="btn btn-small btn-outline">Source Code</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 3 -->
+                    <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="project-content">
+                            <h3 class="project-title">Project Title 3</h3>
+                            <div class="project-description">
+                                <p>Showcase your third project with a clear description of its purpose and your role in its development.</p>
+                                <ul class="project-tech">
+                                    <li>React Native</li>
+                                    <li>GraphQL</li>
+                                    <li>TypeScript</li>
+                                </ul>
+                            </div>
+                            <div class="project-links">
+                                <a href="#" class="btn btn-small">View Project</a>
+                                <a href="#" class="btn btn-small btn-outline">Source Code</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section bg-light">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">Get In Touch</h2>
+                <div class="contact-content" data-aos="fade-up" data-aos-delay="100">
+                    <div class="contact-info">
+                        <h3>Let's work together</h3>
+                        <p>I'm currently looking for new opportunities. Whether you have a question or just want to say hi, I'll get back to you as soon as possible!</p>
+                        
+                        <div class="contact-methods">
+                            <a href="mailto:your.email@example.com" class="contact-method">
+                                <i class="fas fa-envelope"></i>
+                                <span>your.email@example.com</span>
+                            </a>
+                            <a href="tel:+1234567890" class="contact-method">
+                                <i class="fas fa-phone"></i>
+                                <span>+1 (234) 567-890</span>
+                            </a>
+                            <div class="contact-method">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>City, Country</span>
+                            </div>
+                        </div>
+                        
+                        <div class="social-links">
+                            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Dribbble">
+                                <i class="fab fa-dribbble"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <form id="contact-form" class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-about">
+                        <h3>About This Portfolio</h3>
+                        <p>A clean, responsive portfolio template built with HTML, CSS, and JavaScript. Designed to showcase your work and skills effectively.</p>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#skills">Skills</a></li>
+                            <li><a href="#projects">Projects</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-contact">
+                        <h3>Contact Info</h3>
+                        <p>Email: your.email@example.com</p>
+                        <p>Phone: +1 (234) 567-890</p>
+                        <div class="footer-social">
+                            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; <span id="current-year">2023</span> Your Name. All rights reserved.</p>
+                    <p>Built with ❤️ and ☕</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Back to top button -->
+        <button id="back-to-top" aria-label="Back to top">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+
+        <!-- Scripts -->
+        <script src="js/main.js"></script>
+        <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+        <script>
+            // Initialize AOS
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+
+            // Set current year in footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Back to top button
+            const backToTopButton = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.add('show');
+                } else {
+                    backToTopButton.classList.remove('show');
+                }
+            });
+
+            backToTopButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Mobile menu toggle
+            const mobileMenuButton = document.querySelector('.mobile-menu-toggle');
+            const nav = document.querySelector('.main-nav');
+            
+            if (mobileMenuButton && nav) {
+                mobileMenuButton.addEventListener('click', () => {
+                    nav.classList.toggle('show');
+                    mobileMenuButton.classList.toggle('active');
+                });
+            }
+
+            // Close mobile menu when clicking on a nav link
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    nav.classList.remove('show');
+                    mobileMenuButton.classList.remove('active');
+                });
+            });
+        </script>
+    </main>
+
+</body>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year">2025</span> Mishrad Tivuch Nadlan. <span data-i18n="allRights">All rights reserved</span>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="js/translations.js"></script>
+    <!-- AOS JS for scroll animations -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>

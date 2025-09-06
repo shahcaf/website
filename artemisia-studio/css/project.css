@@ -1,0 +1,238 @@
+/* Project Page Styles */
+.project-hero {
+    height: 70vh;
+    margin-top: 70px;
+    overflow: hidden;
+}
+
+.project-hero-image {
+    width: 100%;
+    height: 100%;
+}
+
+.project-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-details {
+    padding: 80px 0;
+}
+
+.project-header {
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.project-header h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.project-category {
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    color: var(--accent-color);
+    font-weight: 500;
+}
+
+.project-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 50px;
+}
+
+.project-description h2 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+.project-description p {
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.project-description blockquote {
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--accent-color);
+    padding-left: 20px;
+    border-left: 3px solid var(--primary-color);
+    margin: 30px 0;
+}
+
+.project-meta {
+    background-color: var(--light-color);
+    padding: 30px;
+    border-radius: 8px;
+    height: fit-content;
+}
+
+.meta-section {
+    margin-bottom: 25px;
+}
+
+.meta-section:last-child {
+    margin-bottom: 0;
+}
+
+.meta-section h3 {
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--primary-color);
+}
+
+.meta-section p {
+    font-size: 1rem;
+    color: var(--dark-color);
+}
+
+.meta-section span {
+    font-weight: 500;
+}
+
+.project-gallery {
+    padding: 80px 0;
+    background-color: var(--light-color);
+}
+
+.project-gallery h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.gallery-item {
+    border-radius: 8px;
+    overflow: hidden;
+    height: 250px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+.related-projects {
+    padding: 80px 0;
+}
+
+.related-projects h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.related-item {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.related-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.related-image {
+    height: 200px;
+    overflow: hidden;
+}
+
+.related-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.related-item:hover .related-image img {
+    transform: scale(1.1);
+}
+
+.related-item h3 {
+    padding: 20px;
+    font-size: 1.2rem;
+    color: var(--dark-color);
+    transition: color 0.3s ease;
+}
+
+.related-item:hover h3 {
+    color: var(--primary-color);
+}
+
+.related-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+    .project-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .project-meta {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .project-hero {
+        height: 50vh;
+    }
+    
+    .project-header h1 {
+        font-size: 2.5rem;
+    }
+    
+    .gallery-grid,
+    .related-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .project-hero {
+        height: 40vh;
+    }
+    
+    .project-header h1 {
+        font-size: 2rem;
+    }
+    
+    .gallery-item,
+    .related-image {
+        height: 200px;
+    }
+}

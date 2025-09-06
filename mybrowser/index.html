@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyBrowser</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf_viewer.min.css" />
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+</head>
+<body class="light-theme">
+    <div class="browser-container">
+        <!-- Top Navigation -->
+        <div class="browser-header">
+            <div class="tabs-container">
+                <div class="tabs" id="tabs">
+                    <div class="tab active" data-tab="home">
+                        <span>Home</span>
+                        <span class="close-tab">&times;</span>
+                    </div>
+                    <div class="add-tab" id="add-tab">+</div>
+                </div>
+            </div>
+            
+            <div class="url-bar-container">
+                <div class="nav-buttons">
+                    <button id="back-btn" class="nav-btn" title="Back"><i class="fas fa-arrow-left"></i></button>
+                    <button id="forward-btn" class="nav-btn" title="Forward"><i class="fas fa-arrow-right"></i></button>
+                    <button id="refresh-btn" class="nav-btn" title="Refresh"><i class="fas fa-sync-alt"></i></button>
+                </div>
+                <div class="url-input-container">
+                    <i class="fas fa-globe"></i>
+                    <input type="text" id="url-bar" placeholder="Enter URL or search term" autocomplete="off" list="url-suggestions">
+                    <datalist id="url-suggestions"></datalist>
+                    <button id="go-btn" class="go-btn">Go</button>
+                </div>
+                <div class="header-actions">
+                    <button id="bookmark-btn" class="action-btn" title="Bookmark this page"><i class="far fa-bookmark"></i></button>
+                    <button id="theme-toggle" class="action-btn" title="Toggle dark mode"><i class="fas fa-moon"></i></button>
+                    <button id="history-btn" class="action-btn" title="History"><i class="fas fa-history"></i></button>
+                    <button id="clear-data" class="action-btn" title="Clear browsing data"><i class="fas fa-trash"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="browser-content">
+            <!-- Home Tab Content -->
+            <div id="home-tab" class="tab-content active">
+                <div class="home-container">
+                    <h1>MyBrowser</h1>
+                    <div class="search-container">
+                        <form id="search-form">
+                            <div class="search-box">
+                                <input type="text" id="search-input" placeholder="Search or enter website name" autocomplete="off">
+                                <button type="submit"><i class="fas fa-search"></i></button>
+                            </div>
+                            <div class="search-tabs">
+                                <button type="button" class="search-tab active" data-source="google">
+                                    <i class="fab fa-google"></i> Google
+                                </button>
+                                <button type="button" class="search-tab" data-source="wikipedia">
+                                    <i class="fab fa-wikipedia-w"></i> Wikipedia
+                                </button>
+                                <button type="button" class="search-tab" data-source="youtube">
+                                    <i class="fab fa-youtube"></i> YouTube
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="iframe-container">
+                        <div id="google-frame" class="iframe-wrapper active">
+                            <iframe id="google-iframe" src="about:blank"></iframe>
+                        </div>
+                        <div id="wikipedia-frame" class="iframe-wrapper">
+                            <iframe id="wikipedia-iframe" src="about:blank"></iframe>
+                        </div>
+                        <div id="youtube-frame" class="iframe-wrapper">
+                            <iframe id="youtube-iframe" src="about:blank"></iframe>
+                        </div>
+                    </div>
+                    
+                    <div class="bookmarks-container">
+                        <h2>Bookmarks</h2>
+                        <div class="bookmarks-grid" id="bookmarks-grid">
+                            <!-- Bookmarks will be added here by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Iframe for Web Content -->
+            <div id="browser-iframe" class="tab-content">
+                <iframe id="webview" src="about:blank" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div class="settings-panel" id="settings-panel">
+        <div class="settings-header">
+            <div class="settings-title">Settings</div>
+            <button id="close-settings" class="settings-close">&times;</button>
+        </div>
+        <div class="settings-content">
+            <div class="settings-section">
+                <div class="settings-section-title">Appearance</div>
+                <div class="setting-item">
+                    <div class="setting-label">Theme</div>
+                    <div class="setting-options" id="theme-options">
+                        <button class="option-btn" data-theme="light">Light</button>
+                        <button class="option-btn" data-theme="dark">Dark</button>
+                        <button class="option-btn" data-theme="system">System</button>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-label">Zoom</div>
+                    <div class="setting-options">
+                        <button id="zoom-out" class="option-btn">-</button>
+                        <span id="zoom-level" class="zoom-level">100%</span>
+                        <button id="zoom-in" class="option-btn">+</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="settings-section">
+                <div class="settings-section-title">Search</div>
+                <div class="setting-item">
+                    <div class="setting-label">Default Search Engine</div>
+                    <div class="setting-options" id="engine-options">
+                        <button class="option-btn" data-engine="google">Google</button>
+                        <button class="option-btn" data-engine="bing">Bing</button>
+                        <button class="option-btn" data-engine="duckduckgo">DuckDuckGo</button>
+                        <button class="option-btn" data-engine="youtube">YouTube</button>
+                        <button class="option-btn" data-engine="wikipedia">Wikipedia</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="settings-section">
+                <div class="settings-section-title">Privacy</div>
+                <div class="setting-item">
+                    <div class="setting-label">Incognito Mode</div>
+                    <label class="switch">
+                        <input type="checkbox" id="incognito-toggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <button id="clear-data" class="btn btn-secondary">Clear Browsing Data</button>
+                </div>
+            </div>
+            
+            <div class="settings-section">
+                <div class="settings-section-title">About</div>
+                <div class="setting-item">
+                    <p>MyBrowser v1.0.0</p>
+                    <p>A modern web browser built with HTML, CSS, and JavaScript</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- History Panel -->
+    <div class="sidebar" id="history-panel">
+        <div class="sidebar-header">
+            <div class="sidebar-title">History</div>
+            <button id="close-history" class="sidebar-close">&times;</button>
+        </div>
+        <div class="sidebar-toolbar">
+            <button id="clear-history" class="btn btn-secondary">Clear All History</button>
+        </div>
+        <div class="sidebar-content" id="history-list">
+            <!-- History items will be dynamically inserted here -->
+        </div>
+    </div>
+    
+    <!-- Add Bookmark Modal -->
+    <div id="add-bookmark-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Add Bookmark</div>
+                <button id="close-modal" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="bookmark-title">Name</label>
+                    <input type="text" id="bookmark-title" class="form-control" placeholder="Enter bookmark name">
+                </div>
+                <div class="form-group">
+                    <label for="bookmark-url">URL</label>
+                    <input type="text" id="bookmark-url" class="form-control" placeholder="https://example.com">
+                </div>
+                <div class="form-group">
+                    <label for="bookmark-folder">Folder (optional)</label>
+                    <input type="text" id="bookmark-folder" class="form-control" placeholder="e.g., Work, Personal">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancel-bookmark" class="btn btn-secondary">Cancel</button>
+                <button id="save-bookmark" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

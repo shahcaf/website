@@ -1,0 +1,648 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary-color: #4285f4;
+    --primary-hover: #3367d6;
+    --danger-color: #ea4335;
+    --success-color: #34a853;
+    --warning-color: #fbbc05;
+    --secondary-color: #f8f9fa;
+    --text-color: #202124;
+    --border-color: #dfe1e5;
+    --hover-color: #f1f3f4;
+    --bg-color: #ffffff;
+    --header-bg: #f8f9fa;
+    --tab-bg: #e8eaed;
+    --tab-active-bg: #ffffff;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+.dark-theme {
+    --primary-color: #8ab4f8;
+    --secondary-color: #202124;
+    --text-color: #e8eaed;
+    --border-color: #5f6368;
+    --hover-color: #3c4043;
+    --bg-color: #202124;
+    --header-bg: #2d2e30;
+    --tab-bg: #3c4043;
+    --tab-active-bg: #202124;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Browser Container */
+.browser-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Browser Header */
+.browser-header {
+    background-color: var(--header-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 10px;
+    box-shadow: 0 1px 3px var(--shadow-color);
+    z-index: 100;
+}
+
+/* Tabs */
+.tabs-container {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.tabs-container::-webkit-scrollbar {
+    display: none;
+}
+
+.tabs {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+}
+
+.tab {
+    display: flex;
+    align-items: center;
+    padding: 8px 16px;
+    background-color: var(--tab-bg);
+    border: 1px solid var(--border-color);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    margin-right: 4px;
+    max-width: 200px;
+    min-width: 100px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.tab.active {
+    background-color: var(--tab-active-bg);
+    border-bottom: 1px solid var(--tab-active-bg);
+    margin-bottom: -1px;
+    position: relative;
+    z-index: 1;
+}
+
+.tab span:first-child {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.close-tab {
+    margin-left: 8px;
+    padding: 0 4px;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.close-tab:hover {
+    background-color: var(--hover-color);
+}
+
+.add-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 36px;
+    background-color: var(--tab-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 0 0 8px 8px;
+    margin-left: 4px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: background-color 0.2s;
+}
+
+.add-tab:hover {
+    background-color: var(--hover-color);
+}
+
+/* URL Bar */
+.url-bar-container {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+    gap: 8px;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 4px;
+}
+
+.nav-btn, .action-btn {
+    background: none;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-color);
+    transition: background-color 0.2s;
+}
+
+.nav-btn:hover, .action-btn:hover {
+    background-color: var(--hover-color);
+}
+
+.url-input-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background-color: var(--secondary-color);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 4px 12px;
+    height: 40px;
+}
+
+.url-input-container i {
+    color: var(--text-color);
+    opacity: 0.7;
+    margin-right: 8px;
+}
+
+#url-bar {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 0.95rem;
+    outline: none;
+    height: 100%;
+}
+
+.go-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    padding: 4px 16px;
+    margin-left: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.go-btn:hover {
+    background-color: #3367d6;
+}
+
+.header-actions {
+    display: flex;
+    gap: 4px;
+}
+
+/* Browser Content */
+.browser-content {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+}
+
+.tab-content {
+    display: none;
+    height: 100%;
+    width: 100%;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Home Tab */
+.home-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.home-container h1 {
+    font-size: 3.5rem;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    letter-spacing: -2px;
+}
+
+/* Search Container */
+.search-container {
+    width: 100%;
+    max-width: 584px;
+    margin: 0 auto 40px;
+}
+
+.search-box {
+    width: 100%;
+}
+
+.search-input {
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.search-input i {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9aa0a6;
+}
+
+.search-input input {
+    width: 100%;
+    height: 46px;
+    padding: 0 50px;
+    font-size: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+
+.search-input input:hover,
+.search-input input:focus {
+    box-shadow: 0 1px 6px var(--shadow-color);
+    border-color: var(--primary-color);
+}
+
+.search-button {
+    background-color: var(--secondary-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    color: var(--text-color);
+    font-size: 14px;
+    padding: 10px 24px;
+    margin: 0 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.search-button:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+/* Bookmarks */
+.bookmarks-container {
+    margin-top: 40px;
+    text-align: left;
+}
+
+.bookmarks-container h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+
+.bookmarks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 20px;
+}
+
+.bookmark {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px;
+    border-radius: 8px;
+    background-color: var(--secondary-color);
+    text-decoration: none;
+    color: var(--text-color);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid var(--border-color);
+}
+
+.bookmark:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px var(--shadow-color);
+}
+
+.bookmark-icon {
+    width: 40px;
+    height: 40px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+    color: white;
+}
+
+.bookmark-name {
+    font-size: 0.9rem;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+}
+
+/* Dark mode adjustments for history panel */
+.dark-theme .history-item-url,
+.dark-theme .history-item-time {
+    color: #aaa;
+}
+
+.dark-theme .history-item-remove {
+    color: #ff6b6b;
+}
+
+.dark-theme .small-btn {
+    background-color: var(--tab-bg);
+    border-color: var(--border-color);
+}
+
+/* Iframe */
+#webview {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background-color: white;
+}
+
+/* Side Panel */
+.side-panel {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 380px;
+    height: 100vh;
+    background-color: var(--bg-color);
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    transition: right 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--border-color);
+}
+
+.side-panel.visible {
+    right: 0;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.panel-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--text-color);
+}
+
+.close-panel {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-color);
+    padding: 5px;
+    line-height: 1;
+}
+
+.panel-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+}
+
+.history-actions {
+    margin-bottom: 15px;
+    text-align: right;
+}
+
+.small-btn {
+    background-color: var(--secondary-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    color: var(--text-color);
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.small-btn:hover {
+    background-color: var(--hover-color);
+}
+
+.history-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.history-item {
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s;
+    cursor: pointer;
+}
+
+.history-item:hover {
+    background-color: var(--hover-color);
+}
+
+.history-item-content {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-right: 10px;
+}
+
+.history-item-title {
+    font-weight: 500;
+    color: var(--text-color);
+    margin-bottom: 3px;
+}
+
+.history-item-url {
+    font-size: 0.8rem;
+    color: #666;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.history-item-time {
+    font-size: 0.75rem;
+    color: #888;
+    white-space: nowrap;
+}
+
+.history-item-remove {
+    color: #ff4444;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    margin-left: 10px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.history-item:hover .history-item-remove {
+    opacity: 1;
+}
+
+/* URL Autocomplete */
+#url-suggestions {
+    position: absolute;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-top: none;
+    width: calc(100% - 40px);
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: none;
+}
+
+#url-suggestions option {
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#url-suggestions option:hover {
+    background-color: var(--hover-color);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: var(--bg-color);
+    padding: 24px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+.modal h3 {
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+
+.modal-input {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 1rem;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+
+.modal-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.2s;
+}
+
+.modal-btn:hover {
+    background-color: #3367d6;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .home-container h1 {
+        font-size: 2.5rem;
+    }
+    
+    .bookmarks-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    }
+    
+    .url-input-container {
+        flex: 2;
+    }
+    
+    .header-actions {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .home-container h1 {
+        font-size: 2rem;
+    }
+    
+    .search-input input {
+        padding: 0 40px 0 40px;
+        font-size: 0.9rem;
+    }
+    
+    .bookmarks-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

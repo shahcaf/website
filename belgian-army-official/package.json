@@ -1,0 +1,26 @@
+{
+  "name": "belgium-army",
+  "version": "1.0.0",
+  "description": "Official Belgian Army Website",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"No tests specified\" && exit 0",
+    "build": "echo \"No build step required\" && exit 0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shahcaf/Belgium-army.git"
+  },
+  "keywords": [
+    "belgium",
+    "army",
+    "military",
+    "website"
+  ],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/shahcaf/Belgium-army/issues"
+  },
+  "homepage": "https://shahcaf.github.io/Belgium-army/"
+}

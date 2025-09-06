@@ -1,0 +1,35 @@
+{
+    "name": "Shahaf",
+    "email": "shahafstudio4@gmail.com",
+    "title": "Website Developer & UI Designer",
+    "description": "Crafting Engaging Websites & Intuitive UI Designs",
+    "skills": {
+        "frontend": [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "React",
+            "Tailwind",
+            "Vue"
+        ],
+        "uiDesign": [
+            "Figma",
+            "Adobe XD",
+            "Sketch"
+        ],
+        "backend": [
+            "Node.js",
+            "Express",
+            "MongoDB"
+        ]
+    },
+    "socialLinks": {
+        "github": "",
+        "linkedin": "",
+        "twitter": ""
+    },
+    "contact": {
+        "email": "shahafstudio4@gmail.com",
+        "subject": "New Portfolio Inquiry"
+    }
+}

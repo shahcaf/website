@@ -1,0 +1,25 @@
+[build]
+  # Directory to deploy (current directory where index.html is located)
+  publish = "."
+  # No build command needed for static site
+  command = ""
+
+# Basic build settings
+[build.environment]
+  # No specific Node.js version needed for static site
+  NODE_VERSION = "16"
+
+# Redirect all requests to index.html for SPA routing
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Cache settings for better performance
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+  status = 200

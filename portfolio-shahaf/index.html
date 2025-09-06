@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shahaf's Portfolio - Website Developer & UI Designer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-content">
+                    <h1 class="logo">Shahaf<span class="highlight">.</span></h1>
+                    <div class="menu-toggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <ul class="nav-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#code-examples">Code Examples</a></li>
+                        <li><a href="#work">Work</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge">Portfolio</div>
+                <h1 class="main-heading">Hi, I'm <span class="highlight">Shahaf</span></h1>
+                <p class="hero-description">A Website Developer and UI Designer who transforms ideas into elegant, high-performing digital experiences.</p>
+                <div class="hero-cta">
+                    <a href="#work" class="primary-btn">View My Work</a>
+                    <a href="#contact" class="secondary-btn">Get In Touch</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <h2>💻 What I Do</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Website Development</h3>
+                    <ul>
+                        <li>HTML, CSS, JavaScript</li>
+                        <li>React, TailwindCSS, Vue</li>
+                        <li>Node.js, Express, MongoDB</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <h3>UI/UX Design</h3>
+                    <ul>
+                        <li>Figma, Adobe XD, Sketch</li>
+                        <li>Wireframes & Prototypes</li>
+                        <li>Mobile-first design</li>
+                        <li>Accessibility-focused layout</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">My Work</span>
+                <h2 class="section-title">Recent Projects</h2>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-img">
+                        <img src="https://via.placeholder.com/600x400/c9a87a/ffffff?text=Luxury+E-commerce" alt="Luxury E-commerce Website">
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Luxury E-commerce Website</h3>
+                        <p>Web Development, UI/UX Design</p>
+                        <a href="#" class="portfolio-link" data-portfolio="portfolio-1">View Details</a>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-img">
+                        <img src="https://via.placeholder.com/600x400/d4af37/ffffff?text=Premium+App" alt="Premium Mobile App UI">
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Premium Mobile App UI</h3>
+                        <p>UI/UX Design, Mobile</p>
+                        <a href="#" class="portfolio-link" data-portfolio="portfolio-2">View Details</a>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-img">
+                        <img src="https://via.placeholder.com/600x400/212121/d4af37?text=Luxury+Dashboard" alt="Luxury Dashboard Interface">
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Luxury Analytics Dashboard</h3>
+                        <p>Web Development, UI Design</p>
+                        <a href="#" class="portfolio-link" data-portfolio="portfolio-3">View Details</a>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-img">
+                        <img src="https://via.placeholder.com/600x400/f2d172/212121?text=Elite+Landing+Page" alt="Elite Landing Page">
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Elite Landing Page</h3>
+                        <p>Web Development, Marketing</p>
+                        <a href="#" class="portfolio-link" data-portfolio="portfolio-4">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="code-examples" class="code-examples">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Expertise</span>
+                <h2 class="section-title">Code Examples</h2>
+            </div>
+            <div class="code-examples-grid">
+                <div class="code-example-card">
+                    <div class="code-example-header">
+                        <h3>JSON with Comments (JSONC)</h3>
+                        <div class="code-badges">
+                            <span class="code-badge">Configuration</span>
+                            <span class="code-badge">Data Format</span>
+                        </div>
+                    </div>
+                    <div class="code-block">
+                        <pre><code class="language-json">
+{
+  // This is a JSON with Comments example
+  // Used in VS Code and many modern tools
+  "name": "Shahaf's Portfolio",
+  "version": "1.0.0",
+  
+  /* 
+    JSONC allows both single-line 
+    and multi-line comments 
+  */
+  "options": {
+    "theme": "luxury",  // Our premium theme
+    "animations": true, // Enable smooth transitions
+    "features": [
+      "portfolio",
+      "contact",
+      "services"
+    ]
+  },
+  
+  // Responsive breakpoints
+  "breakpoints": {
+    "mobile": 480,
+    "tablet": 768,
+    "desktop": 1200
+  }
+}</code></pre>
+                    </div>
+                    <div class="code-description">
+                        <p>JSONC extends the standard JSON format to include comments, making configuration files more readable and maintainable. I use this format in many projects for better documentation of complex settings.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="work" class="work">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Services</span>
+                <h2 class="section-title">What I Offer</h2>
+            </div>
+            <ul class="services-list">
+                <li>Full Website Development</li>
+                <li>Custom UI/UX Design</li>
+                <li>Website Redesign & Optimization</li>
+                <li>Landing Page Design</li>
+                <li>Responsive Design for Mobile & Tablet</li>
+                <li>JSON Configuration & Integration</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Contact</span>
+                <h2 class="section-title">Let's Work Together</h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Why Work With Me?</h3>
+                    <ul class="why-list">
+                        <li><i class="fas fa-check-circle"></i> End-to-end design & development solutions</li>
+                        <li><i class="fas fa-check-circle"></i> Focus on performance, aesthetics & usability</li>
+                        <li><i class="fas fa-check-circle"></i> Clear communication & reliability</li>
+                        <li><i class="fas fa-check-circle"></i> Dedication to every project I undertake</li>
+                    </ul>
+                </div>
+                <div class="contact-details">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Email</h4>
+                            <a href="mailto:shahafstudio4@gmail.com">shahafstudio4@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>Shahaf<span class="highlight">.</span></h2>
+                </div>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#services">Services</a>
+                    <a href="#portfolio">Portfolio</a>
+                    <a href="#code-examples">Code Examples</a>
+                    <a href="#work">Work</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="social-links">
+                    <a href="https://discord.com/users/eejnjifb_" class="social-icon"><i class="fab fa-discord"></i></a>
+                    <span class="discord-username">eejnjifb_</span>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Shahaf. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Portfolio Modals -->
+    <div class="portfolio-modals">
+        <!-- Portfolio Modal 1 -->
+        <div id="portfolio-1" class="portfolio-modal">
+            <div class="modal-content">
+                <span class="modal-close">&times;</span>
+                <div class="modal-body">
+                    <h2>Luxury E-commerce Website</h2>
+                    <div class="modal-gallery">
+                        <img src="https://via.placeholder.com/1200x800/c9a87a/ffffff?text=Luxury+E-commerce+Main" alt="Project Image 1">
+                        <div class="modal-thumbnails">
+                            <img src="https://via.placeholder.com/300x200/c9a87a/ffffff?text=Homepage" alt="Homepage">
+                            <img src="https://via.placeholder.com/300x200/c9a87a/ffffff?text=Product+Page" alt="Product Page">
+                            <img src="https://via.placeholder.com/300x200/c9a87a/ffffff?text=Checkout" alt="Checkout">
+                        </div>
+                    </div>
+                    <div class="modal-info">
+                        <div class="modal-desc">
+                            <h3>Project Overview</h3>
+                            <p>A luxury e-commerce website designed for high-end products. Features elegant UI, smooth animations, and premium customer experience.</p>
+                            <h4>Technologies Used:</h4>
+                            <ul>
+                                <li>React.js</li>
+                                <li>Node.js</li>
+                                <li>MongoDB</li>
+                                <li>TailwindCSS</li>
+                            </ul>
+                        </div>
+                        <div class="modal-details">
+                            <div class="detail-item">
+                                <h5>Client</h5>
+                                <p>Luxury Brand Inc.</p>
+                            </div>
+                            <div class="detail-item">
+                                <h5>Date</h5>
+                                <p>January 2025</p>
+                            </div>
+                            <div class="detail-item">
+                                <h5>Services</h5>
+                                <p>Web Design, Development</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Portfolio Modal 2 -->
+        <div id="portfolio-2" class="portfolio-modal">
+            <div class="modal-content">
+                <span class="modal-close">&times;</span>
+                <div class="modal-body">
+                    <h2>Premium Mobile App UI</h2>
+                    <div class="modal-gallery">
+                        <img src="https://via.placeholder.com/1200x800/d4af37/ffffff?text=Premium+App+Main" alt="Project Image 2">
+                        <div class="modal-thumbnails">
+                            <img src="https://via.placeholder.com/300x200/d4af37/ffffff?text=Login" alt="Login Screen">
+                            <img src="https://via.placeholder.com/300x200/d4af37/ffffff?text=Dashboard" alt="Dashboard">
+                            <img src="https://via.placeholder.com/300x200/d4af37/ffffff?text=Profile" alt="Profile">
+                        </div>
+                    </div>
+                    <div class="modal-info">
+                        <div class="modal-desc">
+                            <h3>Project Overview</h3>
+                            <p>A premium mobile app UI design for a luxury services platform. Features elegant interface, micro-interactions, and personalized experience.</p>
+                            <h4>Technologies Used:</h4>
+                            <ul>
+                                <li>Figma</li>
+                                <li>Flutter</li>
+                                <li>Firebase</li>
+                                <li>Animations</li>
+                            </ul>
+                        </div>
+                        <div class="modal-details">
+                            <div class="detail-item">
+                                <h5>Client</h5>
+                                <p>Elite Services Ltd.</p>
+                            </div>
+                            <div class="detail-item">
+                                <h5>Date</h5>
+                                <p>March 2025</p>
+                            </div>
+                            <div class="detail-item">
+                                <h5>Services</h5>
+                                <p>UI/UX Design, Development</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Portfolio Modal 3 -->
+        <div id="portfolio-3" class="portfolio-modal">
+            <div class="modal-content">
+                <span class="modal-close">&times;</span>
+                <div class="modal-body">
+                    <h2>Luxury Analytics Dashboard</h2>
+                    <div class="modal-gallery">
+                        <img src="https://via.placeholder.com/1200x800/212121/d4af37?text=Luxury+Dashboard+Main" alt="Project Image 3">
+                        <div class="modal-thumbnails">
+                            <img src="https://via.placeholder.com/300x200/212121/d4af37?text=Overview" alt="Overview">
+                            <img src="https://via.placeholder.com/300x200/212121/d4af37?text=Reports" alt="Reports">
+                            <img src="https://via.placeholder.com/300x200/212121/d4af37?text=Settings" alt="Settings">
+                        </div>
+                    </div>
+                    <div class="modal-info">
+                        <div class="modal-desc">
+                            <h3>Project Overview</h3>
+                            <p>A premium analytics dashboard for high-end business intelligence. Features sophisticated data visualization, real-time updates, and executive-level reporting.</p>
+                            <h4>Technologies Used:</h4>
+                            <ul>
+                                <li>Vue.js</li>
+                                <li>D3.js</li>
+                                <li>Node.js</li>
+                                <li>AWS</li>
+                            </ul>
+                        </div>
+                        <div class="modal-details">
+                            <div class="detail-item">
+                                <h5>Client</h5>
+                                <p>Executive Analytics Co.</p>
+                            </div>
+                            <div class="detail-item">
+                                <h5>Date</h5>
+                                <p>February 2025</p>
+                            </div>
+                            <div class="detail-item">
+                                <h5>Services</h5>
+                                <p>UI Design, Development</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Portfolio Modal 4 -->
+        <div id="portfolio-4" class="portfolio-modal">
+            <div class="modal-content">
+                <span class="modal-close">&times;</span>
+                <div class="modal-body">
+                    <h2>Elite Landing Page</h2>
+                    <div class="modal-gallery">
+                        <img src="https://via.placeholder.com/1200x800/f2d172/212121?text=Elite+Landing+Page+Main" alt="Project Image 4">
+                        <div class="modal-thumbnails">
+                            <img src="https://via.placeholder.com/300x200/f2d172/212121?text=Hero" alt="Hero Section">
+                            <img src="https://via.placeholder.com/300x200/f2d172/212121?text=Features" alt="Features Section">
+                            <img src="https://via.placeholder.com/300x200/f2d172/212121?text=Testimonials" alt="Testimonials">
+                        </div>
+                    </div>
+                    <div class="modal-info">
+                        <div class="modal-desc">
+                            <h3>Project Overview</h3>
+                            <p>An elegant landing page for a luxury product launch. Features premium aesthetics, smooth animations, and conversion-focused design.</p>
+                            <h4>Technologies Used:</h4>
+                            <ul>
+                                <li>HTML5</li>
+                                <li>CSS3/SASS</li>
+                                <li>JavaScript</li>
+                                <li>GSAP Animations</li>
+                            </ul>
+                        </div>
+                        <div class="modal-details">
+                            <div class="detail-item">
+                                <h5>Client</h5>
+                                <p>Premium Products Inc.</p>
+                            </div>
+                            <div class="detail-item">
+                                <h5>Date</h5>
+                                <p>April 2025</p>
+                            </div>
+                            <div class="detail-item">
+                                <h5>Services</h5>
+                                <p>Web Design, Development</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="highlight.js"></script>
+</body>
+</html>
